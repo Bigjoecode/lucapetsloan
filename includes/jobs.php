@@ -197,6 +197,16 @@ function run_daily_jobs(int $budgetSeconds = 50): array
         accrue_plan_interest((int)$p['id']);
     }
 
+    // Closed accounts: erase personal data after the waiting period.
+    $out['accounts_erased'] = 0;
+    foreach (q('SELECT id FROM users WHERE deletion_requested_at IS NOT NULL AND deleted_at IS NULL AND deletion_requested_at < DATE_SUB(NOW(), INTERVAL ' . ACCOUNT_DELETE_DAYS . ' DAY)')->fetchAll() as $d) {
+        try {
+            erase_user((int)$d['id']);
+            $out['accounts_erased']++;
+        } catch (Throwable $e) {
+            error_log('[lucapetloan] erase user #' . $d['id'] . ': ' . $e->getMessage());
+        }
+    }
     save_setting('last_cron_run', date('Y-m-d H:i:s') . ' · ' . json_encode($out));
     return $out;
 }

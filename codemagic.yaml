@@ -1,0 +1,72 @@
+# Codemagic builds for the LucaPet Loan store apps (the Capacitor project is in mobile/).
+# Set up once in Codemagic (see mobile/README.md):
+#   - Team integrations → App Store Connect API key named "LucaPet ASC"
+#   - Code signing identities → Android keystore with reference name "lucapet_upload"
+#   - Environment variables → group "google_play" with GCLOUD_SERVICE_ACCOUNT_CREDENTIALS
+workflows:
+  ios-release:
+    name: iOS · TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    working_directory: mobile
+    integrations:
+      app_store_connect: LucaPet ASC
+    environment:
+      node: 24
+      xcode: latest
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.lucapetsloan.app
+    triggering:
+      events: [tag]
+      tag_patterns:
+        - pattern: 'app-v*'
+    scripts:
+      - name: Install packages
+        script: npm ci
+      - name: Copy web files and plugins into the iOS project
+        script: npx cap sync ios
+      - name: Use the App Store signing profiles
+        script: xcode-project use-profiles
+      - name: Set the build number
+        script: cd ios/App && agvtool new-version -all "$BUILD_NUMBER"
+      - name: Build the .ipa
+        script: xcode-project build-ipa --project "ios/App/App.xcodeproj" --scheme "App"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+
+  android-release:
+    name: Android · Google Play (internal testing)
+    instance_type: linux_x2
+    max_build_duration: 45
+    working_directory: mobile
+    environment:
+      node: 24
+      java: 21
+      android_signing:
+        - lucapet_upload
+      groups:
+        - google_play
+    triggering:
+      events: [tag]
+      tag_patterns:
+        - pattern: 'app-v*'
+    scripts:
+      - name: Install packages
+        script: npm ci
+      - name: Copy web files and plugins into the Android project
+        script: npx cap sync android
+      - name: Build the signed app bundle (.aab)
+        script: cd android && chmod +x gradlew && ./gradlew bundleRelease
+    artifacts:
+      - android/app/build/outputs/bundle/release/*.aab
+    publishing:
+      google_play:
+        credentials: $GCLOUD_SERVICE_ACCOUNT_CREDENTIALS
+        track: internal
+        submit_as_draft: true

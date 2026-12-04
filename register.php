@@ -59,7 +59,7 @@ public_header('Create account');
       <label>Password<input type="password" name="password" minlength="8" required autocomplete="new-password"></label>
       <label>Confirm password<input type="password" name="password2" minlength="8" required autocomplete="new-password"></label>
       <label>Invite code <span class="hint">Optional</span><input name="ref" maxlength="12" value="<?= e(post('ref') ?: ($_SESSION['ref'] ?? '')) ?>" style="text-transform:uppercase"></label>
-      <label class="check"><input type="checkbox" name="terms" value="1" <?= post('terms') ? 'checked' : '' ?>><span class="small">I agree that <?= e(APP_NAME) ?> may verify my identity and visit my address before approving a loan.</span></label>
+      <label class="check"><input type="checkbox" name="terms" value="1" <?= post('terms') ? 'checked' : '' ?>><span class="small">I agree to the <a href="<?= url('terms.php') ?>" target="_blank">terms</a> and <a href="<?= url('privacy.php') ?>" target="_blank">privacy policy</a>, and that <?= e(APP_NAME) ?> may verify my identity and visit my address before approving a loan.</span></label>
       <button class="btn btn-primary btn-block">Create account</button>
     </form>
     <p class="muted small" style="margin-top:1rem;text-align:center">Already have an account? <a href="<?= url('login.php') ?>">Sign in</a></p>

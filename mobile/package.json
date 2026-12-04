@@ -1,0 +1,30 @@
+{
+  "name": "lucapet-loan-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LucaPet Loan iOS and Android apps (Capacitor shell around https://lucapetsloan.com)",
+  "scripts": {
+    "bridge": "esbuild bridge/native.js --bundle --minify --format=iife --target=es2019 --outfile=../assets/js/native.js",
+    "assets": "capacitor-assets generate --iconBackgroundColor #0b4f3c --iconBackgroundColorDark #0b4f3c --splashBackgroundColor #0b4f3c --splashBackgroundColorDark #0b4f3c",
+    "sync": "cap sync",
+    "android:debug": "cap sync android && cd android && gradlew assembleDebug",
+    "android:release": "cap sync android && cd android && gradlew bundleRelease"
+  },
+  "dependencies": {
+    "@aparajita/capacitor-biometric-auth": "10.0.0",
+    "@capacitor/android": "8.6.2",
+    "@capacitor/app": "8.1.2",
+    "@capacitor/browser": "8.0.5",
+    "@capacitor/core": "8.6.2",
+    "@capacitor/ios": "8.6.2",
+    "@capacitor/network": "8.0.1",
+    "@capacitor/preferences": "8.0.1",
+    "@capacitor/splash-screen": "8.0.2",
+    "@capacitor/status-bar": "8.0.4"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.6.2",
+    "esbuild": "0.28.2",
+    "@capacitor/assets": "4.0.0"
+  }
+}

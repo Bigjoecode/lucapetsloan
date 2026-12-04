@@ -1,0 +1,35 @@
+{
+  "appId": "com.lucapetsloan.app",
+  "appName": "LucaPet Loan",
+  "webDir": "www",
+  "server": {
+    "url": "https://lucapetsloan.com/login?source=app",
+    "allowNavigation": ["lucapetsloan.com", "*.lucapetsloan.com", "checkout.flutterwave.com", "*.flutterwave.com"],
+    "errorPath": "offline.html",
+    "androidScheme": "https"
+  },
+  "appendUserAgent": "LucaPetApp/1.0",
+  "backgroundColor": "#0b4f3c",
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  },
+  "ios": {
+    "contentInset": "always",
+    "limitsNavigationsToAppBoundDomains": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "launchAutoHide": true,
+      "backgroundColor": "#0b4f3c",
+      "showSpinner": false,
+      "androidScaleType": "CENTER_CROP"
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#0b4f3c",
+      "overlaysWebView": false
+    }
+  }
+}

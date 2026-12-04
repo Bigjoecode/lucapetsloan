@@ -19,7 +19,7 @@ if (is_post()) {
         $user = q_one('SELECT * FROM users WHERE email = ? OR phone = ? LIMIT 1', [strtolower($id), $id]);
         if ($user && password_verify($pass, $user['password_hash'])) {
             if ($user['status'] !== 'active') {
-                $error = 'This account is suspended. Please contact support.';
+                $error = !empty($user['deletion_requested_at']) ? 'This account was closed at your request. To open a new one, create an account.' : 'This account is suspended. Please contact support.';
             } else {
                 unset($_SESSION['login_fails']);
                 // Next: authenticator code (staff who use one), else the email code, then the PIN.

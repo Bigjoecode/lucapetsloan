@@ -142,7 +142,7 @@ function html_head(string $title, array $extraCss = [], ?string $theme = null): 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="<?= url('assets/css/style.css') ?>?v=12">
+<link rel="stylesheet" href="<?= url('assets/css/style.css') ?>?v=13">
 <?php foreach ($extraCss as $css): ?><link rel="stylesheet" href="<?= url('assets/css/' . $css) ?>?v=2">
 <?php endforeach; ?>
 </head>
@@ -179,10 +179,12 @@ function public_footer(): void
   <div class="container">
     <div><?= brand_mark() ?></div>
     <p class="muted">Need help? <?= e(SUPPORT_PHONE) ?> · <?= e(SUPPORT_EMAIL) ?></p>
+    <p class="muted small"><a href="<?= url('privacy.php') ?>">Privacy policy</a> · <a href="<?= url('terms.php') ?>">Terms</a> · <a href="<?= url('delete_account.php') ?>">Delete account</a></p>
     <p class="muted small">&copy; <?= date('Y') ?> <?= e(APP_NAME) ?>. All loans are subject to verification and approval.</p>
   </div>
 </footer>
-<script src="<?= url('assets/js/app.js') ?>?v=11"></script>
+<script src="<?= url('assets/js/app.js') ?>?v=12"></script>
+<?php if (in_app()): ?><script src="<?= url('assets/js/native.js') ?>?v=1"></script><?php endif; ?>
 </body>
 </html>
 <?php
@@ -221,7 +223,7 @@ function app_header(string $title, string $active = '', string $area = 'app', st
             ],
             'Save' => array_filter([
                 'savings' => ['savings.php', 'Savings', 'piggy'],
-                'crypto'  => ['crypto.php', 'Crypto savings', 'coin'],
+                'crypto'  => in_app() ? null : ['crypto.php', 'Crypto savings', 'coin'],
                 'swap'    => swap_on() ? ['swap.php', 'Swap ₦⇄USDT', 'arrow'] : null,
                 'ajo'     => ['ajo.php', 'Group savings', 'users'],
             ]),
@@ -298,7 +300,8 @@ function app_footer(): void
     <a href="<?= url($href) ?>" class="<?= $key === $active ? 'on' : '' ?>"><?= icon($ic, 22) ?><span><?= e($text) ?></span></a>
   <?php endforeach; ?>
 </nav>
-<script src="<?= url('assets/js/app.js') ?>?v=11"></script>
+<script src="<?= url('assets/js/app.js') ?>?v=12"></script>
+<?php if (in_app()): ?><script src="<?= url('assets/js/native.js') ?>?v=1"></script><?php endif; ?>
 </body>
 </html>
 <?php

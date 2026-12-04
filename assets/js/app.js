@@ -81,7 +81,7 @@
 
   // Installable app: register the service worker and offer an "Install app" button
   const base = document.documentElement.dataset.base || '';
-  if ('serviceWorker' in navigator) {
+  if ('serviceWorker' in navigator && !/LucaPetApp/.test(navigator.userAgent)) {   // the store apps load the live site directly
     navigator.serviceWorker.register(base + '/sw.php', { scope: base + '/' }).catch(() => {});
   }
   let installEvent = null;

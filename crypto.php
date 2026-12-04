@@ -3,6 +3,9 @@
 require __DIR__ . '/includes/bootstrap.php';
 $u = require_login();
 $uid = (int)$u['id'];
+if (in_app()) {
+    redirect('dashboard.php');   // crypto is offered on the website only
+}
 
 if (is_post()) {
     verify_csrf();

@@ -618,3 +618,11 @@ html[data-theme="dark"] .coin-card { background: linear-gradient(180deg, var(--s
 .is-invalid { border-color: var(--bad) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--bad) 25%, transparent) !important; }
 input[type=checkbox].is-invalid { outline: 2px solid var(--bad); outline-offset: 2px; }
 .form-problem { margin: .4rem 0; }
+
+/* Privacy, terms and delete-account pages */
+.legal { max-width: 760px; padding-top: 2rem; padding-bottom: 3rem; line-height: 1.65; }
+.legal h1 { margin-bottom: .2rem; }
+.legal h2 { font-size: 1.15rem; margin: 1.8rem 0 .5rem; }
+.legal ul { padding-left: 1.2rem; }
+.legal li { margin: .35rem 0; }
+.legal a { color: var(--brand, #0b4f3c); text-decoration: underline; }

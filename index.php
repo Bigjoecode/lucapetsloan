@@ -1,6 +1,11 @@
 <?php
 require __DIR__ . '/includes/bootstrap.php';
 
+if (in_app()) {
+    $me = current_user();
+    redirect($me ? home_for($me) : 'login.php');
+}
+
 $products = q('SELECT * FROM loan_products WHERE is_active = 1 ORDER BY min_amount')->fetchAll();
 $u = current_user();
 $appUrl = $u ? url(home_for($u)) : url('register.php');
@@ -298,7 +303,7 @@ html_head('Save daily, borrow smart', ['landing.css']);
       </div>
       <div><h4>Save</h4><a href="#save">Daily Savings</a><a href="#save">Target Savings</a><a href="#save">Group Savings</a><a href="#save">Crypto Savings</a><a href="#calculator">Savings calculator</a></div>
       <div><h4>Borrow</h4><a href="#borrow">How loans work</a><a href="#borrow">Loan calculator</a><a href="#faq">Loan FAQs</a></div>
-      <div><h4>Account</h4><a href="<?= url('register.php') ?>">Create account</a><a href="<?= url('login.php') ?>">Sign in</a><a href="<?= url('forgot_password.php') ?>">Forgot password</a><a href="#security">Security</a></div>
+      <div><h4>Account</h4><a href="<?= url('register.php') ?>">Create account</a><a href="<?= url('login.php') ?>">Sign in</a><a href="<?= url('forgot_password.php') ?>">Forgot password</a><a href="#security">Security</a><a href="<?= url('privacy.php') ?>">Privacy policy</a><a href="<?= url('terms.php') ?>">Terms</a><a href="<?= url('delete_account.php') ?>">Delete account</a></div>
     </div>
     <div class="lp-legal">
       <span>&copy; <?= date('Y') ?> <?= e(APP_NAME) ?>. All rights reserved.</span>

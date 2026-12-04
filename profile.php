@@ -119,6 +119,15 @@ app_header('Profile', 'profile');
     <p class="muted small" style="margin:0">Adding a bank account isn't available right now. Please call <?= e(SUPPORT_PHONE) ?>.</p>
   <?php endif; ?>
 </div>
+<?php if (in_app()): ?>
+<div class="card" id="bio-setting">
+  <label class="check" style="justify-content:space-between;width:100%"><span><strong>Unlock with <span data-bio-name>Face ID</span></strong><br><span class="muted small" data-bio-note>Ask for <span data-bio-name>Face ID</span> when you open the app.</span></span><input type="checkbox" disabled></label>
+</div>
+<?php endif; ?>
+<div class="card row between">
+  <div><h2 style="margin:0">Delete account</h2><span class="muted small">Close your account and erase your personal data.</span></div>
+  <a class="btn btn-ghost btn-sm" href="<?= url('delete_account.php') ?>">Delete my account</a>
+</div>
 <div class="card row between">
   <span class="muted small">Help: <?= e(SUPPORT_PHONE) ?> · <?= e(SUPPORT_EMAIL) ?></span>
   <a class="btn btn-ghost btn-sm" href="<?= url('logout.php') ?>"><?= icon('logout', 16) ?> Sign out</a>

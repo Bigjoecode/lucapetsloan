@@ -199,6 +199,72 @@ function current_user(): ?array
     return $user;
 }
 
+/** True inside the LucaPet iOS / Android app (it adds "LucaPetApp" to its user agent). */
+function in_app(): bool
+{
+    return str_contains((string)($_SERVER['HTTP_USER_AGENT'] ?? ''), 'LucaPetApp');
+}
+
+/** Days between a deletion request and the personal data being erased. */
+const ACCOUNT_DELETE_DAYS = 30;
+
+/** Why this customer can't close their account yet, or null if they can. */
+function account_deletion_blocker(int $uid): ?string
+{
+    if (q_val('SELECT 1 FROM loans WHERE user_id = ? AND status IN ("pending","approved","active","defaulted") LIMIT 1', [$uid])) {
+        return 'You have a loan that is still open. Please repay it (or withdraw the application) first.';
+    }
+    $savings = (float)q_val('SELECT COALESCE(SUM(balance),0) FROM savings_plans WHERE user_id = ? AND status <> "closed"', [$uid]);
+    if ($savings > 0) {
+        return 'You still have ' . money($savings) . ' in savings. Please withdraw it first.';
+    }
+    if (q_val('SELECT 1 FROM transactions WHERE user_id = ? AND status IN ("pending","processing") LIMIT 1', [$uid])) {
+        return 'You have a payment or withdrawal still in progress. Please wait until it is finished.';
+    }
+    if (q_val('SELECT 1 FROM ajo_members m JOIN ajo_groups g ON g.id = m.group_id WHERE m.user_id = ? AND g.status IN ("forming","active") LIMIT 1', [$uid])) {
+        return 'You are in an ajo group that is still running. Please finish or leave it first.';
+    }
+    try {
+        if (np_configured() && q_val('SELECT np_sub_id FROM users WHERE id = ?', [$uid])) {
+            foreach (crypto_balances($uid) as $code => [$amt]) {
+                if ($amt > 0) return 'You still have ' . strtoupper($code) . ' in crypto savings. Please withdraw it first (on the website).';
+            }
+        }
+    } catch (Throwable) {
+    }
+    return null;
+}
+
+/** Close the account now (no more sign-ins) and erase personal data after ACCOUNT_DELETE_DAYS. */
+function request_account_deletion(array $u): void
+{
+    q('UPDATE users SET status = "suspended", deletion_requested_at = NOW() WHERE id = ?', [$u['id']]);
+    q('DELETE FROM payment_cards WHERE user_id = ?', [$u['id']]);
+    audit('customer.delete_request', 'Customer #' . $u['id'], 'Customer asked to delete their account', (int)$u['id']);
+    send_mail($u['email'], 'Your account is closed · ' . APP_NAME, email_html('Your account is closed',
+        'We have closed your ' . APP_NAME . " account as you asked. You can no longer sign in.\n\nYour personal details and documents will be erased within " . ACCOUNT_DELETE_DAYS . " days. Records of payments and loans are kept for as long as the law requires, then deleted.\n\nIf you did not ask for this, call " . SUPPORT_PHONE . ' right away.'));
+    notify_staff('kyc', 'Account closed by customer', $u['full_name'] . ' deleted their account. Personal data will be erased in ' . ACCOUNT_DELETE_DAYS . ' days.', 'admin/users.php');
+}
+
+/** Erase a closed account's personal data. Money records stay (legal requirement) but no longer name the person. */
+function erase_user(int $uid): void
+{
+    foreach (q('SELECT * FROM kyc WHERE user_id = ?', [$uid])->fetchAll() as $k) {
+        foreach (['id_doc', 'photo', 'utility_bill', 'collateral_doc', 'visit_photo'] as $f) {
+            if (!empty($k[$f])) delete_upload($k[$f]);
+        }
+    }
+    q('DELETE FROM documents WHERE user_id = ?', [$uid]);
+    foreach (['kyc', 'notifications', 'messages_log', 'login_codes', 'trusted_devices', 'payment_cards', 'password_resets'] as $t) {
+        try { q("DELETE FROM $t WHERE user_id = ?", [$uid]); } catch (PDOException) {}
+    }
+    q('UPDATE users SET full_name = "Deleted customer", email = ?, phone = ?, password_hash = ?, pin_hash = NULL, totp_secret = NULL,
+        payout_bank_code = NULL, payout_bank_name = NULL, payout_account_number = NULL, payout_account_name = NULL,
+        status = "suspended", deleted_at = NOW() WHERE id = ?',
+        ['deleted-' . $uid . '@deleted.invalid', 'deleted-' . $uid, password_hash(bin2hex(random_bytes(16)), PASSWORD_DEFAULT), $uid]);
+    audit('customer.erased', 'Customer #' . $uid, 'Personal data erased after the account was closed', null);
+}
+
 function require_login(): array
 {
     $u = current_user();
@@ -549,7 +615,7 @@ function store_upload(string $field, int $userId): ?string
 }
 
 /** Bump when schema.php or the migrations change: live sites then upgrade themselves on the next visit. */
-const SCHEMA_VERSION = 10;
+const SCHEMA_VERSION = 11;
 
 function ensure_schema(): void
 {
@@ -644,6 +710,8 @@ function run_schema(): array
         'ALTER TABLE crypto_withdrawals ADD COLUMN payout_status VARCHAR(20) NULL',
         "ALTER TABLE transactions MODIFY type ENUM('deposit','withdrawal','loan_disbursement','loan_repayment','interest','bonus','ajo_contribution','ajo_payout','swap_in','swap_out') NOT NULL",   // longer messages (collateral notices, sign-in alerts)
         'ALTER TABLE users ADD COLUMN np_sub_id VARCHAR(30) NULL',
+        'ALTER TABLE users ADD COLUMN deletion_requested_at DATETIME NULL',
+        'ALTER TABLE users ADD COLUMN deleted_at DATETIME NULL',
     ];
     foreach ($migrations as $sql) {
         try {

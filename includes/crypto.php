@@ -30,7 +30,7 @@ function np_configured(): bool
 
 function crypto_on(): bool
 {
-    return np_configured() && setting('crypto_savings');
+    return np_configured() && setting('crypto_savings') && !in_app();
 }
 
 /**

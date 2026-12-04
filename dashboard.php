@@ -139,7 +139,7 @@ app_header('Dashboard', 'dashboard', 'app', 'Welcome back, ' . $firstName);
       <div class="qa">
         <button type="button" data-open="dlg-deposit"><span class="sq sq-green"><?= icon('plus', 24) ?></span>Deposit</button>
         <a href="<?= $repayHref ?>"><span class="sq sq-blue"><?= icon('loan', 24) ?></span><?= $loan && $loan['status'] === 'active' ? 'Repay loan' : 'Get a loan' ?></a>
-        <a href="<?= url('crypto.php') ?>"><span class="sq sq-rose"><?= icon('coin', 24) ?></span>Crypto</a>
+        <?php if (crypto_on()): ?><a href="<?= url('crypto.php') ?>"><span class="sq sq-rose"><?= icon('coin', 24) ?></span>Crypto</a><?php endif; ?>
         <?php if (swap_on()): ?><a href="<?= url('swap.php') ?>"><span class="sq sq-gold"><?= icon('arrow', 24) ?></span>Swap ₦⇄USDT</a><?php endif; ?>
         <a href="<?= url('statement.php') ?>"><span class="sq sq-teal"><?= icon('doc', 24) ?></span>Statement</a>
       </div>

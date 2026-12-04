@@ -83,7 +83,8 @@ function check_login_code(int $userId, string $code): string
  */
 function after_password(array $user): string
 {
-    if (login_codes_on()) {   // every sign-in, on every device
+    $reviewer = setting('review_account') !== '' && $user['role'] === 'customer' && strtolower($user['email']) === setting('review_account');
+    if (login_codes_on() && !$reviewer) {   // every sign-in, on every device (not the app-store reviewers' demo account)
         $sent = send_login_code($user);
         if ($sent === '' || $sent !== 'send-failed') {
             session_regenerate_id(true);
