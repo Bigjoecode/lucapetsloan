@@ -61,6 +61,13 @@ define('CURRENCY', '₦');
 define('SUPPORT_PHONE', env('SUPPORT_PHONE', '+234 903 540 9081'));
 define('SUPPORT_EMAIL', env('SUPPORT_EMAIL', 'support@lucapetsloan.com'));
 
+// The company behind the site (address as published on lucacify.com).
+define('COMPANY_NAME', env('COMPANY_NAME', 'Lucacify Nigeria Limited'));
+define('COMPANY_RC', env('COMPANY_RC', '7317444'));
+define('COMPANY_FOUNDER', 'Izunna Jude Machi');
+define('COMPANY_URL', 'https://lucacify.com/');
+define('COMPANY_ADDRESS', env('COMPANY_ADDRESS', '289 & 290, Phase 1V, Block 3, Core Area, beside Specialist Hospital, Okpanam, Asaba, Delta State'));
+
 // Business rules. These are only the starting values: the super admin changes
 // them under Settings, and the saved values live in the settings table.
 const SETTING_DEFAULTS = [

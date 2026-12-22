@@ -14,7 +14,7 @@ $loanRate = (float)setting('loan_monthly_rate');
 $minDaily = (int)setting('min_daily_saving');
 $wdFee = (float)setting('withdrawal_fee_percent');
 
-html_head('Save daily, borrow smart', ['landing.css']);
+html_head('Save daily, borrow smart', ['landing.css'], null, 'Save every day, run an ajo group and apply for a loan online. ' . APP_NAME . ' is a product of ' . COMPANY_NAME . ', Asaba, Nigeria.');
 ?>
 <body class="landing">
 
@@ -303,10 +303,10 @@ html_head('Save daily, borrow smart', ['landing.css']);
       </div>
       <div><h4>Save</h4><a href="#save">Daily Savings</a><a href="#save">Target Savings</a><a href="#save">Group Savings</a><a href="#save">Crypto Savings</a><a href="#calculator">Savings calculator</a></div>
       <div><h4>Borrow</h4><a href="#borrow">How loans work</a><a href="#borrow">Loan calculator</a><a href="#faq">Loan FAQs</a></div>
-      <div><h4>Account</h4><a href="<?= url('register.php') ?>">Create account</a><a href="<?= url('login.php') ?>">Sign in</a><a href="<?= url('forgot_password.php') ?>">Forgot password</a><a href="#security">Security</a><a href="<?= url('privacy.php') ?>">Privacy policy</a><a href="<?= url('terms.php') ?>">Terms</a><a href="<?= url('delete_account.php') ?>">Delete account</a></div>
+      <div><h4>Account</h4><a href="<?= url('register.php') ?>">Create account</a><a href="<?= url('login.php') ?>">Sign in</a><a href="<?= url('forgot_password.php') ?>">Forgot password</a><a href="#security">Security</a><a href="<?= url('about.php') ?>">About us</a><a href="<?= url('contact.php') ?>">Contact us</a><a href="<?= url('privacy.php') ?>">Privacy policy</a><a href="<?= url('terms.php') ?>">Terms</a><a href="<?= url('delete_account.php') ?>">Delete account</a></div>
     </div>
     <div class="lp-legal">
-      <span>&copy; <?= date('Y') ?> <?= e(APP_NAME) ?>. All rights reserved.</span>
+      <span>&copy; <?= date('Y') ?> <?= e(APP_NAME) ?>. All rights reserved. A product of <?= e(COMPANY_NAME) ?><?= COMPANY_RC !== '' ? ' (RC ' . e(COMPANY_RC) . ')' : '' ?>, <?= e(COMPANY_ADDRESS) ?>.</span>
       <span>Loans are subject to verification and approval. Savings interest rates may change. Crypto values go up and down.</span>
     </div>
   </div>

@@ -33,6 +33,17 @@ RewriteCond %{REQUEST_FILENAME}.php -f
 RewriteRule ^(.+?)/?$ $1.php [L,QSA]
 </IfModule>
 
+<IfModule mod_headers.c>
+# Browsers: always use HTTPS, don't guess file types, don't let other sites frame our pages
+Header always set Strict-Transport-Security "max-age=15552000"
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set Permissions-Policy "microphone=(), geolocation=(self)"
+Header always unset X-Powered-By
+Header unset X-Powered-By
+</IfModule>
+
 <FilesMatch "^\.">
   Require all denied
 </FilesMatch>

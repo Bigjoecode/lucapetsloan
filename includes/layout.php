@@ -121,7 +121,7 @@ function render_flashes(): string
     return $html;
 }
 
-function html_head(string $title, array $extraCss = [], ?string $theme = null): void
+function html_head(string $title, array $extraCss = [], ?string $theme = null, string $description = ''): void
 {
     ?><!doctype html>
 <html lang="en" data-currency="<?= e(CURRENCY) ?>" data-base="<?= e(BASE_URL) ?>"<?= $theme ? ' data-theme="' . e($theme) . '"' : '' ?>>
@@ -139,7 +139,8 @@ function html_head(string $title, array $extraCss = [], ?string $theme = null): 
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title><?= e($title) ?> · <?= e(brand_name()) ?></title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<?php if ($description !== ''): ?><meta name="description" content="<?= e($description) ?>">
+<?php endif; ?><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="<?= url('assets/css/style.css') ?>?v=13">
@@ -150,9 +151,9 @@ function html_head(string $title, array $extraCss = [], ?string $theme = null): 
 }
 
 /** Public pages: landing, login, register. */
-function public_header(string $title): void
+function public_header(string $title, string $description = ''): void
 {
-    html_head($title);
+    html_head($title, [], null, $description);
     $u = current_user();
     ?>
 <body class="public">
@@ -179,7 +180,8 @@ function public_footer(): void
   <div class="container">
     <div><?= brand_mark() ?></div>
     <p class="muted">Need help? <?= e(SUPPORT_PHONE) ?> · <?= e(SUPPORT_EMAIL) ?></p>
-    <p class="muted small"><a href="<?= url('privacy.php') ?>">Privacy policy</a> · <a href="<?= url('terms.php') ?>">Terms</a> · <a href="<?= url('delete_account.php') ?>">Delete account</a></p>
+    <p class="muted small"><a href="<?= url('about.php') ?>">About us</a> · <a href="<?= url('contact.php') ?>">Contact us</a> · <a href="<?= url('privacy.php') ?>">Privacy policy</a> · <a href="<?= url('terms.php') ?>">Terms</a> · <a href="<?= url('delete_account.php') ?>">Delete account</a></p>
+    <p class="muted small">A product of <?= e(COMPANY_NAME) ?><?= COMPANY_RC !== '' ? ' (RC ' . e(COMPANY_RC) . ')' : '' ?>, <?= e(COMPANY_ADDRESS) ?></p>
     <p class="muted small">&copy; <?= date('Y') ?> <?= e(APP_NAME) ?>.<?php if (loans_on()): ?> All loans are subject to verification and approval.<?php endif; ?></p>
   </div>
 </footer>
