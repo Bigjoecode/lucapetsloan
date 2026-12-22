@@ -99,7 +99,7 @@
 .lp-head p, .lp-sub { color: var(--ink-2); font-size: 1.08rem; margin: .9rem 0 0; }
 
 /* Product cards */
-.lp-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
+.lp-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
 .lp-card { display: grid; gap: .7rem; align-content: start; padding: 1.6rem; border-radius: 26px; text-decoration: none !important; transition: transform .2s, box-shadow .2s; min-height: 290px; }
 .lp-card:hover { transform: translateY(-4px); box-shadow: 0 22px 44px rgba(16, 35, 28, .1); }
 .lp-card h3 { font-size: 1.3rem; margin-top: .5rem; }
@@ -189,6 +189,7 @@
 /* Tablets and phones */
 @media (max-width: 1020px) {
   .lp-cards { grid-template-columns: repeat(2, 1fr); }
+  .lp-cards > :last-child:nth-child(odd) { grid-column: 1 / -1; min-height: 0; }
   .lp-hero-in { grid-template-columns: 1fr; padding-top: 3rem; }
   .lp-hero-art { height: 520px; }
   .lp-split, .lp-secure { grid-template-columns: 1fr; gap: 2.5rem; }

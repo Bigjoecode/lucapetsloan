@@ -28,7 +28,6 @@ html_head('Save daily, borrow smart', ['landing.css'], null, 'Save every day, ru
           <a href="#save"><span class="lp-tile t-mint"><?= icon('piggy', 20) ?></span><span><b>Daily Savings</b><small>Save a little every day, from <?= money0($minDaily) ?></small></span></a>
           <a href="#save"><span class="lp-tile t-gold"><?= icon('calendar', 20) ?></span><span><b>Target Savings</b><small>Rent, school fees, a new shop</small></span></a>
           <a href="#save"><span class="lp-tile t-lilac"><?= icon('users', 20) ?></span><span><b>Group Savings</b><small>Ajo with people you trust</small></span></a>
-          <a href="#save"><span class="lp-tile t-sky"><?= icon('coin', 20) ?></span><span><b>Crypto Savings</b><small>Hold USDT, Bitcoin and more</small></span></a>
         </div>
       </div>
       <a href="#borrow">Borrow</a>
@@ -81,7 +80,7 @@ html_head('Save daily, borrow smart', ['landing.css'], null, 'Save every day, ru
             <div class="ph-list">
               <div class="ph-item"><span class="ph-ic t-mint"><?= icon('piggy', 14) ?></span><span>Daily Savings<small>🔥 23-day streak</small></span><b><?= money0(184250) ?></b></div>
               <div class="ph-item"><span class="ph-ic t-gold"><?= icon('calendar', 14) ?></span><span>Shop rent<small>64% of target</small></span><b><?= money0(96000) ?></b></div>
-              <div class="ph-item"><span class="ph-ic t-sky"><?= icon('coin', 14) ?></span><span>Crypto<small>USDT · BTC</small></span><b>$436</b></div>
+              <div class="ph-item"><span class="ph-ic t-lilac"><?= icon('users', 14) ?></span><span>Family ajo<small>Your turn in 3 weeks</small></span><b><?= money0(60000) ?></b></div>
             </div>
           </div>
         </div>
@@ -117,12 +116,6 @@ html_head('Save daily, borrow smart', ['landing.css'], null, 'Save every day, ru
           <h3>Group Savings</h3>
           <p>Ajo, made digital. Save with family or colleagues and collect the pot when it's your turn.</p>
           <span class="lp-more">Start a group <?= icon('arrow', 14) ?></span>
-        </a>
-        <a class="lp-card c-sky" href="<?= $appUrl ?>">
-          <span class="lp-tile t-sky"><?= icon('coin', 24) ?></span>
-          <h3>Crypto Savings</h3>
-          <p>Keep part of your savings in digital dollars (USDT) or Bitcoin, with your own permanent wallet address.</p>
-          <span class="lp-more">Save in crypto <?= icon('arrow', 14) ?></span>
         </a>
       </div>
     </div>
@@ -301,13 +294,13 @@ html_head('Save daily, borrow smart', ['landing.css'], null, 'Save every day, ru
           <a href="mailto:<?= e(SUPPORT_EMAIL) ?>"><?= icon('send', 16) ?> <?= e(SUPPORT_EMAIL) ?></a>
         </div>
       </div>
-      <div><h4>Save</h4><a href="#save">Daily Savings</a><a href="#save">Target Savings</a><a href="#save">Group Savings</a><a href="#save">Crypto Savings</a><a href="#calculator">Savings calculator</a></div>
+      <div><h4>Save</h4><a href="#save">Daily Savings</a><a href="#save">Target Savings</a><a href="#save">Group Savings</a><a href="#calculator">Savings calculator</a></div>
       <div><h4>Borrow</h4><a href="#borrow">How loans work</a><a href="#borrow">Loan calculator</a><a href="#faq">Loan FAQs</a></div>
       <div><h4>Account</h4><a href="<?= url('register.php') ?>">Create account</a><a href="<?= url('login.php') ?>">Sign in</a><a href="<?= url('forgot_password.php') ?>">Forgot password</a><a href="#security">Security</a><a href="<?= url('about.php') ?>">About us</a><a href="<?= url('contact.php') ?>">Contact us</a><a href="<?= url('privacy.php') ?>">Privacy policy</a><a href="<?= url('terms.php') ?>">Terms</a><a href="<?= url('delete_account.php') ?>">Delete account</a></div>
     </div>
     <div class="lp-legal">
       <span>&copy; <?= date('Y') ?> <?= e(APP_NAME) ?>. All rights reserved. A product of <?= e(COMPANY_NAME) ?><?= COMPANY_RC !== '' ? ' (RC ' . e(COMPANY_RC) . ')' : '' ?>, <?= e(COMPANY_ADDRESS) ?>.</span>
-      <span>Loans are subject to verification and approval. Savings interest rates may change. Crypto values go up and down.</span>
+      <span>Loans are subject to verification and approval. Savings interest rates may change.</span>
     </div>
   </div>
 </footer>
