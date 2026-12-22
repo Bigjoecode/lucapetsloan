@@ -79,24 +79,110 @@
     })
   );
 
-  // Installable app: register the service worker and offer an "Install app" button
+  // Installable app: register the service worker, and help people put it on their home screen.
+  // Android can install with one tap; iPhone has no install button, so we show the steps.
   const base = document.documentElement.dataset.base || '';
-  if ('serviceWorker' in navigator && !/LucaPetApp/.test(navigator.userAgent)) {   // the store apps load the live site directly
+  const inStoreApp = /LucaPetApp/.test(navigator.userAgent);   // the store apps load the live site directly
+  if ('serviceWorker' in navigator && !inStoreApp) {
     navigator.serviceWorker.register(base + '/sw.php', { scope: base + '/' }).catch(() => {});
   }
+  const ua = navigator.userAgent;
+  const phone = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'ios' : /Android/.test(ua) ? 'android' : '';
+  const installed = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const insideOtherApp = /FBAN|FBAV|Instagram|Line\/|TikTok|musical_ly|; wv\)/.test(ua);   // these browsers can't add to the home screen
+  const staffArea = document.body.classList.contains('area-admin');
+  // Floating Install button: stays on every page until the app is installed.
+  if (!inStoreApp && !installed && !staffArea) {
+    const f = document.createElement('button');
+    f.type = 'button';
+    f.className = 'install-float' + (document.querySelector('.bottom-nav') ? ' above-nav' : '');
+    f.hidden = true;
+    f.setAttribute('data-install', '');
+    f.setAttribute('aria-label', 'Install the LucaPet app');
+    f.innerHTML = '<img src="' + base + '/assets/icons/icon-192.png?v=2" alt="" width="30" height="30"><span>Install app</span>';
+    document.body.appendChild(f);
+  }
+  const installButtons = document.querySelectorAll('[data-install]');
+  const showInstallButtons = (on) => {
+    installButtons.forEach((b) => { b.hidden = !on; });
+    document.body.classList.toggle('has-install-float', on && !staffArea);
+  };
   let installEvent = null;
-  window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    installEvent = e;
-    document.querySelectorAll('[data-install]').forEach((b) => { b.hidden = false; });
-  });
-  document.querySelectorAll('[data-install]').forEach((b) => b.addEventListener('click', async () => {
-    if (!installEvent) return;
-    installEvent.prompt();
-    await installEvent.userChoice;
+  let guide = null;
+
+  async function installNow() {
+    if (!installEvent) return false;
+    const ev = installEvent;
     installEvent = null;
-    document.querySelectorAll('[data-install]').forEach((x) => { x.hidden = true; });
-  }));
+    ev.prompt();
+    const choice = await ev.userChoice;
+    if (choice.outcome === 'accepted' || !phone) showInstallButtons(false);
+    return choice.outcome === 'accepted';
+  }
+
+  const pic = (d) => '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+  const PIC = {
+    dots: pic('<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/>'),
+    menu: pic('<path d="M12 5v.01M12 12v.01M12 19v.01" stroke-width="3"/>'),
+    share: pic('<path d="M12 15V3M8 7l4-4 4 4M6 11H5v10h14V11h-1"/>'),
+    add: pic('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>'),
+    check: pic('<path d="M5 12l5 5 9-10"/>'),
+  };
+  const GUIDE = {
+    ios: {
+      steps: [[PIC.dots, 'Open this page in <b>Safari</b> and tap <b>•••</b>'], [PIC.share, 'Tap <b>Share</b>'], [PIC.add, 'Scroll down and tap <b>Add to Home Screen</b>'], [PIC.check, 'Tap <b>Add</b>']],
+      note: 'On older iPhones the Share button is already at the bottom of the screen, so skip step 1.',
+    },
+    android: {
+      steps: [[PIC.menu, 'Open this page in <b>Chrome</b> and tap <b>⋮</b>'], [PIC.add, 'Tap <b>Add to Home screen</b>'], [PIC.check, 'Tap <b>Install</b>']],
+      note: 'Some phones say “Install app” in the menu instead.',
+    },
+  };
+
+  function openGuide() {
+    if (!phone) return;
+    if (!guide) {
+      const g = GUIDE[phone];
+      guide = document.createElement('dialog');
+      guide.className = 'install-guide';
+      guide.setAttribute('aria-labelledby', 'install-title');
+      guide.innerHTML = '<div class="ig-head"><img src="' + base + '/assets/icons/icon-192.png?v=2" alt="" width="52" height="52"><div><h2 id="install-title">Add LucaPet to your home screen</h2><p>Open it like an app, full screen. No app store needed.</p></div></div>'
+        + (insideOtherApp ? '<p class="ig-warn">You opened this inside another app. First open <b>' + location.hostname + '</b> in ' + (phone === 'ios' ? 'Safari' : 'Chrome') + '.</p>' : '')
+        + '<ol class="ig-steps">' + g.steps.map(([p, t], i) => '<li><span class="ig-no">' + (i + 1) + '</span><span class="ig-text">' + t + '</span><span class="ig-pic">' + p + '</span></li>').join('') + '</ol>'
+        + '<p class="ig-note">' + g.note + '</p>'
+        + '<button type="button" class="btn btn-primary btn-block" data-install-now hidden>Install now</button>'
+        + '<button type="button" class="btn btn-ghost btn-block" data-install-close>Not now</button>';
+      document.body.appendChild(guide);
+      guide.querySelector('[data-install-close]').addEventListener('click', () => guide.close());
+      guide.querySelector('[data-install-now]').addEventListener('click', async () => { await installNow(); guide.close(); });
+      guide.addEventListener('click', (e) => { if (e.target === guide) guide.close(); });
+    }
+    guide.querySelector('[data-install-now]').hidden = !installEvent;
+    if (!guide.open) guide.showModal();
+  }
+
+  if (!inStoreApp && !installed) {
+    if (phone) showInstallButtons(true);
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      installEvent = e;
+      showInstallButtons(true);
+      if (guide) guide.querySelector('[data-install-now]').hidden = false;
+    });
+    window.addEventListener('appinstalled', () => { installEvent = null; showInstallButtons(false); if (guide && guide.open) guide.close(); });
+    installButtons.forEach((b) => b.addEventListener('click', () => { if (phone) openGuide(); else installNow(); }));
+
+    // Open the guide by itself on the first page of each visit. The floating button stays after it is closed.
+    let shown = true;
+    try { shown = sessionStorage.getItem('lpl-install-shown') === '1'; } catch (e) { /* storage blocked: don't nag on every page */ }
+    if (phone && !staffArea && !shown) {
+      setTimeout(() => {
+        if (document.querySelector('dialog[open]')) return;
+        try { sessionStorage.setItem('lpl-install-shown', '1'); } catch (e) { /* ignore */ }
+        openGuide();
+      }, 800);
+    }
+  }
 
   // Staff role: permissions only matter for regular staff
   document.querySelectorAll('select[data-role]').forEach((sel) => {

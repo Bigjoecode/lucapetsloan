@@ -346,6 +346,6 @@ html_head('Save daily, borrow smart', ['landing.css'], null, 'Save every day, ru
   }
 })();
 </script>
-<script src="<?= url('assets/js/app.js') ?>?v=9"></script>
+<script src="<?= url('assets/js/app.js') ?>?v=13"></script>
 </body>
 </html>
