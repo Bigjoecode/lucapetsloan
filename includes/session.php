@@ -27,6 +27,18 @@ final class DbSessionHandler implements SessionHandlerInterface
         }
     }
 
+    /** New random session id (PHP 9 requires handlers to provide this). */
+    public function create_sid(): string
+    {
+        return bin2hex(random_bytes(32));
+    }
+
+    /** Only accept ids we stored; PHP asks this when session.use_strict_mode is on. */
+    public function validateId(string $id): bool
+    {
+        return $this->run('SELECT 1 FROM sessions WHERE id = ?', [$id])->fetchColumn() !== false;
+    }
+
     public function open(string $path, string $name): bool
     {
         return true;
