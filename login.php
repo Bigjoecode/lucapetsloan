@@ -37,7 +37,7 @@ public_header('Sign in');
 <main class="auth-wrap">
   <div class="auth-card">
     <h1>Welcome back</h1>
-    <p class="muted">Sign in to save, borrow and track your loan.</p>
+    <p class="muted"><?= in_app() ? 'Sign in to your savings and ajo groups.' : 'Sign in to save, borrow and track your loan.' ?></p>
     <?= render_flashes() ?>
     <?php if ($error): ?><div class="alert alert-error"><?= e($error) ?></div><?php endif; ?>
     <form method="post" class="form">

@@ -1,90 +1,104 @@
-# Store listing: LucaPet Loan
+# Store listings: LucaPet Ajo & Savings
 
-Copy these into App Store Connect and Play Console. Check every figure against your live
-settings before you submit.
+The apps are for ajo and savings. Loans stay on the website: we don't have the FCCPC letter Google
+needs, and Apple caps loans at 36% APR. If loans are ever switched on in an app, the listing and the
+reviewer notes must say so first.
 
-## Name and short text
-- **App name:** LucaPet Loan
-- **Subtitle (Apple, 30 chars):** Save daily. Borrow smart.
-- **Short description (Google, 80 chars):** Daily savings from ₦500 and fair loans, verified in person by our officers.
+| | Android app | iPhone app | Website |
+|---|---|---|---|
+| Ajo groups and savings | Yes | Yes | Yes |
+| Loans | No | No | Yes |
+| Crypto savings and swaps | No | No | Yes |
+
+- **App name (both stores):** LucaPet Ajo & Savings
 - **Category:** Finance
-- **Age rating:** 17+ (Apple: "Unrestricted web access: No"; financial services); Google: Everyone, but restrict to 18+ in the target audience.
-- **Countries:** Nigeria only.
+- **Audience:** 18 and over
+- **Country:** Nigeria only
 
-## Description
-LucaPet Loan helps you build a savings habit and borrow fairly.
+## Google Play
+
+**Short description (80 characters):** Run your ajo with people you trust and save a little every day.
+
+**Full description**
+
+LucaPet helps you save with people you trust and on your own.
+
+AJO, WITHOUT THE STRESS
+- Start a group or join one with an invite code.
+- Everyone pays the same amount daily, weekly or monthly.
+- Each round, one member collects the whole pot into their savings.
+- See who has paid, whose turn it is and when the next round is due.
 
 SAVE EVERY DAY
-• Start daily savings from ₦500, or save towards a target.
-• Earn interest on what you save.
-• Add money by card or bank transfer, and withdraw to your own bank account.
-• Join an ajo (group savings) with people you trust.
-
-BORROW WHEN YOU NEED IT
-• Apply for a loan in the app and see the interest, fees and repayment dates before you agree.
-• Every loan is verified in person: a LucaPet officer visits your home or business.
-• Repay in the app, by card or bank transfer.
+- Start daily savings from ₦500, or save towards a target.
+- Earn interest on what you save.
+- Add money by card or bank transfer, and withdraw to your own bank account.
 
 SAFE BY DESIGN
-• Sign in with your password, a code sent to your email and your PIN.
-• Unlock with Face ID, Touch ID or your fingerprint.
-• Withdrawals only go to a bank account in your own name, checked with your bank.
-• Instant alerts for every deposit, withdrawal and sign-in.
+- Password, email code and PIN at sign-in, with fingerprint or face unlock.
+- Withdrawals go only to a bank account in your own name.
 
-Questions? support@lucapetsloan.com · +234 903 540 9081
+Questions? support@lucapetsloan.com, +234 903 540 9081
+Privacy policy: https://lucapetsloan.com/privacy
 
-## Loan disclosure (required by Google in the description; fill in from your loan products)
-• Repayment period: minimum __ days, maximum __ days (must be at least 61 days for Google).
-• Maximum annual percentage rate (APR): __%.
-• Example: borrow ₦50,000 for 90 days at __% per 30 days. Interest ₦__, fees ₦__, total to repay ₦__.
-• Loans are subject to verification, a guarantor, collateral and approval.
+**Before you submit**
+1. App content → Financial features: declare the savings features. The app has no loans to declare.
+2. Ask a lawyer which licence holding customers' savings needs, and have it ready for Google.
 
-## Keywords (Apple, 100 chars)
-savings,ajo,thrift,daily savings,loan,naira,esusu,target savings,budget,money
+**Data safety**
+- Collected: name, email, phone, user ID, payment and savings information.
+- Shared: payment processor (Flutterwave), email delivery. Used for app functionality, fraud prevention and compliance.
+- Encrypted in transit: yes. Deletion: in the app and at https://lucapetsloan.com/delete_account
+
+## Apple App Store
+
+**Subtitle (30 characters):** Group savings made simple
+
+**Keywords (100 characters):** ajo,esusu,savings,thrift,daily savings,target savings,group savings,naira,budget,contribution
+
+**Description**
+
+LucaPet helps you save with people you trust and on your own.
+
+AJO, WITHOUT THE STRESS
+- Start a group or join one with an invite code.
+- Everyone pays the same amount daily, weekly or monthly.
+- Each round, one member collects the whole pot into their savings.
+- See who has paid, whose turn it is and when the next round is due.
+
+SAVE EVERY DAY
+- Start daily savings from ₦500, or save towards a target.
+- Earn interest on what you save.
+- Add money by card or bank transfer, and withdraw to your own bank account.
+
+SAFE BY DESIGN
+- Password, email code and PIN at sign-in, with Face ID or Touch ID unlock.
+- Withdrawals go only to a bank account in your own name.
+
+Questions? support@lucapetsloan.com, +234 903 540 9081
+
+**App Privacy** (linked to the user, not used for tracking)
+- Name, email, phone number, user ID
+- Payment information and other financial information (savings, bank account)
+
+## Notes for the reviewers (both stores)
+
+In Admin → Settings → Staff security, set **App reviewer account** to a demo customer's email, so
+sign-in skips the emailed code. Clear it after approval. Give the reviewers that email, its password
+and its PIN, and put the demo customer in an ajo group so they can see one working.
+
+**Note for both stores**
+> LucaPet is an ajo (rotating group savings) and daily savings service for customers in Nigeria.
+> Our company also offers loans on its website, lucapetsloan.com. Loans are not offered in this
+> app: there is no way to apply for, manage or repay one here. A customer who has a loan from the
+> website sees a short note about it, and past loan payments in their history. Account deletion is under
+> Profile → Delete my account.
 
 ## URLs
 - Privacy policy: https://lucapetsloan.com/privacy
-- Support / marketing: https://lucapetsloan.com
-- Account deletion (Google "Delete account URL"): https://lucapetsloan.com/delete_account
-
-## Notes for the reviewers (Apple "App Review Information" / Google "App access")
-1. In Admin → Settings → Staff security, set **App reviewer account** to the demo
-   customer's email. That account skips the email sign-in code. Clear it after approval.
-2. Give the reviewers:
-   - Email: (the demo account's email)
-   - Password: (its password)
-   - PIN: (its 4-digit PIN)
-3. Suggested note:
-   > LucaPet Loan is a savings and loans service for customers in Nigeria. Sign in with the
-   > demo account above. Normally a 6-digit code is emailed at sign-in; it is switched off
-   > for this demo account. You will be asked for the 4-digit PIN after the password.
-   > Loans need an in-person verification visit by our field officer, so the demo account
-   > can browse savings, the loan calculator and the verification form but can't receive a
-   > real loan. Account deletion: Profile → Delete my account.
-
-## Apple privacy "nutrition label" (App Privacy)
-Data linked to the user, not used for tracking:
-- Contact info: name, email address, phone number, physical address
-- Identifiers: user ID
-- Financial info: payment info (handled by Flutterwave), other financial info (savings, loans, bank account)
-- Sensitive info: government ID numbers (BVN, NIN, ID number)
-- User content: photos (ID, selfie, documents)
-- Location: precise location (only if the customer taps "Use my location")
-- Usage data: none collected for analytics
-
-Purposes: App functionality, plus fraud prevention, security and compliance.
-
-## Google Data safety
-- Data collected: Personal info (name, email, phone, address, user IDs, other: BVN/NIN/ID),
-  Financial info (user payment info, purchase history, credit info, other financial info),
-  Photos, Location (approximate and precise, optional), App activity (other actions).
-- Shared with third parties: yes. Payment processor (Flutterwave), identity verification,
-  email delivery. Purposes: app functionality, fraud prevention, compliance.
-- Encrypted in transit: yes.
-- Users can request deletion: yes (in the app and at the deletion URL).
+- Support: https://lucapetsloan.com
+- Account deletion: https://lucapetsloan.com/delete_account
 
 ## Screenshots
-Apple needs 6.9" iPhone screenshots (1320×2868), and 13" iPad ones if you support iPad (the
-app is set to iPhone layout). Google needs at least 2 phone screenshots. Take them from the
-TestFlight / internal-testing build: Dashboard, Savings, Loan calculator, Verification,
-Profile with Face ID switch.
+Take them from the TestFlight and internal-testing builds: Ajo group, Dashboard, Savings, Profile.
+Apple needs 6.9" iPhone screenshots (1320×2868). Google needs at least 2 phone screenshots.

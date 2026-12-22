@@ -39,7 +39,7 @@ $closing = savings_total($uid) - array_sum(array_map($effect, array_filter($afte
 $opening = $closing - array_sum(array_map($effect, array_filter($after, fn($t) => $t['created_at'] <= $to . ' 23:59:59')));
 $rows = array_values(array_filter($after, fn($t) => $t['created_at'] <= $to . ' 23:59:59'));
 usort($rows, fn($a, $b) => [$a['created_at'], $a['id']] <=> [$b['created_at'], $b['id']]);
-$loans = q('SELECT * FROM loans WHERE user_id = ? AND status IN ("active","defaulted","repaid") AND (closed_at IS NULL OR closed_at >= ?) ORDER BY id', [$uid, $from . ' 00:00:00'])->fetchAll();
+$loans = !loans_on() ? [] : q('SELECT * FROM loans WHERE user_id = ? AND status IN ("active","defaulted","repaid") AND (closed_at IS NULL OR closed_at >= ?) ORDER BY id', [$uid, $from . ' 00:00:00'])->fetchAll();
 $titles = ['deposit' => 'Savings deposit', 'withdrawal' => 'Withdrawal', 'interest' => 'Savings interest', 'bonus' => 'Referral bonus', 'loan_disbursement' => 'Loan paid out',
     'loan_repayment' => 'Loan repayment', 'ajo_contribution' => 'Group savings contribution', 'ajo_payout' => 'Group savings payout'];
 

@@ -103,9 +103,9 @@ app_header('Profile', 'profile');
   <h2>Payout bank account</h2>
   <?php if ($payout): ?>
     <div class="bank-box"><strong><?= e($payout['account_name']) ?></strong><br><?= e($payout['bank_name'] . ' · ' . $payout['account_number']) ?></div>
-    <p class="muted small" style="margin:.6rem 0 0">Withdrawals and loans are paid here. For your safety it can't be changed in the app; call <?= e(SUPPORT_PHONE) ?> if it needs to change.</p>
+    <p class="muted small" style="margin:.6rem 0 0"><?= loans_on() ? 'Withdrawals and loans' : 'Withdrawals' ?> are paid here. For your safety it can't be changed in the app; call <?= e(SUPPORT_PHONE) ?> if it needs to change.</p>
   <?php elseif ($banks): ?>
-    <p class="muted small">Withdrawals and loans are paid to this account. It must be in your own name, and once saved it can't be changed in the app.</p>
+    <p class="muted small"><?= loans_on() ? 'Withdrawals and loans' : 'Withdrawals' ?> are paid to this account. It must be in your own name, and once saved it can't be changed in the app.</p>
     <form method="post" class="form">
       <?= csrf_field() ?><input type="hidden" name="action" value="payout">
       <div class="form-grid">

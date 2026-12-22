@@ -2,10 +2,12 @@
 require __DIR__ . '/includes/bootstrap.php';
 $u = require_login();
 $uid = (int)$u['id'];
+require_loans();
 
 $products = q('SELECT * FROM loan_products WHERE is_active = 1 ORDER BY min_amount')->fetchAll();
 $open = has_open_loan($uid);
-$canApply = $u['kyc_status'] === 'verified' && !$open && $products;
+$tenures = offered_tenures();
+$canApply = $u['kyc_status'] === 'verified' && !$open && $products && $tenures;
 $credit = credit_profile($u);
 $cards = flw_deposits_on() ? user_cards($uid) : [];
 
@@ -21,7 +23,7 @@ if (is_post()) {
         if ($amount < (float)$p['min_amount'] || $amount > (float)$p['max_amount']) {
             throw new UserError('Amount for ' . $p['name'] . ' must be between ' . money0($p['min_amount']) . ' and ' . money0($p['max_amount']) . '.');
         }
-        if (!in_array($tenure, loan_tenures(), true)) throw new UserError('Choose ' . tenure_choices() . '.');
+        if (!in_array($tenure, $tenures, true)) throw new UserError($tenures ? 'Choose ' . implode(' or ', array_map('tenure_label', $tenures)) . '.' : 'Loans are not available in the app right now.');
         if ($credit['blocked']) throw new UserError('New loans are unavailable after a defaulted loan. Please contact us on ' . SUPPORT_PHONE . '.');
         if ($amount > $credit['limit']) throw new UserError('Your borrowing limit is ' . money0($credit['limit']) . ' right now. Repay on time and keep saving to raise it.');
         $cardId = (int)post('auto_card_id');
@@ -108,7 +110,7 @@ app_header('Loans', 'loans');
     </div>
   <?php elseif ($open): ?>
     <div class="alert alert-info" style="margin:0">You already have a loan in progress (<?= label($open['status']) ?>). You can apply again once it is fully repaid.</div>
-  <?php elseif (!$products): ?>
+  <?php elseif (!$products || !$tenures): ?>
     <p class="muted">No loan products are available right now.</p>
   <?php else: ?>
     <div class="grid grid-2" style="align-items:start">
@@ -117,7 +119,7 @@ app_header('Loans', 'loans');
         <label>Loan product
           <select name="product_id">
             <?php foreach ($products as $p): ?>
-              <option value="<?= $p['id'] ?>" data-rate="<?= setting('loan_monthly_rate') ?>" data-min="<?= (float)$p['min_amount'] ?>" data-max="<?= (float)$p['max_amount'] ?>" data-tenures="<?= implode(',', loan_tenures()) ?>"><?= e($p['name']) ?> · <?= money0($p['min_amount']) ?>–<?= money0($p['max_amount']) ?></option>
+              <option value="<?= $p['id'] ?>" data-rate="<?= setting('loan_monthly_rate') ?>" data-min="<?= (float)$p['min_amount'] ?>" data-max="<?= (float)$p['max_amount'] ?>" data-tenures="<?= implode(',', $tenures) ?>"><?= e($p['name']) ?> · <?= money0($p['min_amount']) ?>–<?= money0($p['max_amount']) ?></option>
             <?php endforeach; ?>
           </select>
         </label>
@@ -137,6 +139,7 @@ app_header('Loans', 'loans');
         <span class="big tnum" data-o="total">—</span>
         <dl class="kv small" style="margin-top:.5rem">
           <dt>Interest rate</dt><dd data-o="rate">—</dd>
+          <?php if (in_app()): ?><dt>Yearly rate (APR)</dt><dd><?= number_format(setting('loan_monthly_rate') * 365 / DAYS_PER_MONTH, 1) ?>%</dd><?php endif; ?>
           <dt>Total interest</dt><dd class="tnum" data-o="interest">—</dd>
           <dt>Interest per day</dt><dd class="tnum" data-o="daily">—</dd>
           <dt>Due every 30 days</dt><dd class="tnum" data-o="monthly">—</dd>

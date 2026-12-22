@@ -2,6 +2,7 @@
 require __DIR__ . '/includes/bootstrap.php';
 $u = require_login();
 $uid = (int)$u['id'];
+require_loans();   // only needed to borrow
 $kyc = q_one('SELECT * FROM kyc WHERE user_id = ?', [$uid]);
 $editable = in_array($u['kyc_status'], ['none', 'submitted', 'rejected'], true);
 

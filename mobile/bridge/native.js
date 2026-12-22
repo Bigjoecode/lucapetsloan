@@ -46,7 +46,7 @@ async function ask(reason) {
     cancelTitle: 'Cancel',
     allowDeviceCredential: true,
     iosFallbackTitle: 'Use passcode',
-    androidTitle: 'Unlock LucaPet Loan',
+    androidTitle: 'Unlock LucaPet',
     androidSubtitle: reason,
     androidConfirmationRequired: false,
   });
@@ -60,10 +60,10 @@ function overlay() {
   o = document.createElement('div');
   o.id = 'lp-lock';
   o.setAttribute('role', 'dialog');
-  o.setAttribute('aria-label', 'Unlock LucaPet Loan');
+  o.setAttribute('aria-label', 'Unlock LucaPet');
   o.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:#0b4f3c;color:#eafff6;display:grid;place-items:center;text-align:center;padding:24px;font-family:inherit';
   o.innerHTML = '<div><svg width="72" height="72" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0e7a55"/><path d="M17 13 V47 H33" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 51 V18" fill="none" stroke="#6ee7b7" stroke-width="7" stroke-linecap="round"/><circle cx="37" cy="26" r="11" fill="#f3c24f"/><circle cx="37" cy="26" r="4.2" fill="#0b4f3c"/></svg>'
-    + '<h2 style="margin:18px 0 6px;font-size:1.3rem">LucaPet Loan is locked</h2>'
+    + '<h2 style="margin:18px 0 6px;font-size:1.3rem">LucaPet is locked</h2>'
     + '<p data-msg style="margin:0 0 22px;color:#b9e3d3">Unlock to see your account.</p>'
     + '<button type="button" data-unlock style="background:#fbd77e;color:#0b4f3c;border:0;border-radius:14px;padding:14px 28px;font-weight:700;font-size:1rem;display:block;margin:0 auto 14px">Unlock</button>'
     + '<a href="/logout" style="color:#b9e3d3">Sign out instead</a></div>';

@@ -60,8 +60,10 @@ app_header('Dashboard', 'dashboard', 'app', 'Welcome back, ' . $firstName);
 ?>
 <h1 class="mobile-title">Hi, <?= e($firstName) ?> 👋</h1>
 
-<?php if ($u['kyc_status'] === 'none'): ?>
-  <div class="alert alert-info row between" style="margin:0"><span><strong>Unlock loans:</strong> complete your verification so we can schedule your home visit.</span><a class="btn btn-primary btn-sm" href="<?= url('verification.php') ?>">Start verification</a></div>
+<?php if (!loans_on()): ?>
+  <?php if ($loan): ?><div class="alert alert-info" style="margin:0">You have a loan with us. Loans are not part of the app: please check and repay it on our website.</div><?php endif; ?>
+<?php elseif ($u['kyc_status'] === 'none'): ?>
+  <?php if (!in_app()): ?><div class="alert alert-info row between" style="margin:0"><span><strong>Unlock loans:</strong> complete your verification so we can schedule your home visit.</span><a class="btn btn-primary btn-sm" href="<?= url('verification.php') ?>">Start verification</a></div><?php endif; ?>
 <?php elseif ($u['kyc_status'] === 'submitted'): ?>
   <div class="alert alert-info" style="margin:0">Your verification has been submitted. We'll schedule your physical visit shortly.</div>
 <?php elseif ($u['kyc_status'] === 'visit_scheduled' && $kyc): ?>
@@ -93,7 +95,7 @@ app_header('Dashboard', 'dashboard', 'app', 'Welcome back, ' . $firstName);
   <div class="col">
     <section class="acct" aria-label="Your account">
       <div class="head">
-        <div class="bank"><span class="b-ic"><?= icon('bank', 20) ?></span><div><strong><?= e(APP_NAME) ?></strong><span>Savings account</span></div></div>
+        <div class="bank"><span class="b-ic"><?= icon('bank', 20) ?></span><div><strong><?= e(brand_name()) ?></strong><span>Savings account</span></div></div>
         <div class="acno"><small>Member number</small><b>•••• <?= e(substr($memberNo, -4)) ?></b></div>
       </div>
       <div class="mid">
@@ -101,7 +103,7 @@ app_header('Dashboard', 'dashboard', 'app', 'Welcome back, ' . $firstName);
           <div class="lbl">Account holder</div>
           <div class="holder"><?= e($u['full_name']) ?></div>
           <div class="flag"><i></i> Account active</div>
-          <div class="flag <?= $verified ? '' : 'warn' ?>"><?= icon('shield', 16) ?> <?= $verified ? 'Verified &amp; secured' : 'Verification ' . e(strtolower(label($u['kyc_status'] === 'none' ? 'not started' : $u['kyc_status']))) ?></div>
+          <?php if (loans_on()): ?><div class="flag <?= $verified ? '' : 'warn' ?>"><?= icon('shield', 16) ?> <?= $verified ? 'Verified &amp; secured' : 'Verification ' . e(strtolower(label($u['kyc_status'] === 'none' ? 'not started' : $u['kyc_status']))) ?></div><?php endif; ?>
         </div>
         <div class="money">
           <div class="lbl">Savings balance</div>
@@ -113,6 +115,10 @@ app_header('Dashboard', 'dashboard', 'app', 'Welcome back, ' . $firstName);
             <div class="lbl">Crypto savings</div>
             <div class="val amt">$<?= number_format($cryptoUsd, 2) ?></div>
             <div class="sub amt"><?= $cryptoNgn ? '≈ ' . money0($cryptoNgn) : 'Digital dollars &amp; coins' ?><?= $cryptoBtc ? ' · ' . e(coin_amount($cryptoBtc)) . ' BTC' : '' ?></div>
+          <?php elseif (!loans_on()): ?>
+            <div class="lbl">Interest earned</div>
+            <div class="val amt"><?= money($interestEarned) ?></div>
+            <div class="rate"><i></i> <?= setting('savings_annual_rate') ?>% a year</div>
           <?php elseif ($loan && $loan['status'] === 'active'): ?>
             <div class="lbl">Loan to clear today</div>
             <div class="val amt"><?= money($snap['payoff']) ?></div>
@@ -138,14 +144,15 @@ app_header('Dashboard', 'dashboard', 'app', 'Welcome back, ' . $firstName);
       <div class="card-head"><h2>Quick actions</h2></div>
       <div class="qa">
         <button type="button" data-open="dlg-deposit"><span class="sq sq-green"><?= icon('plus', 24) ?></span>Deposit</button>
-        <a href="<?= $repayHref ?>"><span class="sq sq-blue"><?= icon('loan', 24) ?></span><?= $loan && $loan['status'] === 'active' ? 'Repay loan' : 'Get a loan' ?></a>
+        <?php if (in_app()): ?><a href="<?= url('ajo.php') ?>"><span class="sq sq-gold"><?= icon('users', 24) ?></span>Ajo groups</a><?php endif; ?>
+        <?php if (loans_on()): ?><a href="<?= $repayHref ?>"><span class="sq sq-blue"><?= icon('loan', 24) ?></span><?= $loan && $loan['status'] === 'active' ? 'Repay loan' : (in_app() ? 'Borrow' : 'Get a loan') ?></a><?php endif; ?>
         <?php if (crypto_on()): ?><a href="<?= url('crypto.php') ?>"><span class="sq sq-rose"><?= icon('coin', 24) ?></span>Crypto</a><?php endif; ?>
         <?php if (swap_on()): ?><a href="<?= url('swap.php') ?>"><span class="sq sq-gold"><?= icon('arrow', 24) ?></span>Swap ₦⇄USDT</a><?php endif; ?>
         <a href="<?= url('statement.php') ?>"><span class="sq sq-teal"><?= icon('doc', 24) ?></span>Statement</a>
       </div>
     </section>
 
-    <?php if ($loan): ?>
+    <?php if ($loan && loans_on()): ?>
     <section class="card stack">
       <?php if ($loan['status'] === 'active'): ?>
         <div class="card-head" style="margin:0"><h2><?= icon('loan', 18) ?> Your loan</h2><?= badge($snap['display_status']) ?></div>
@@ -162,7 +169,7 @@ app_header('Dashboard', 'dashboard', 'app', 'Welcome back, ' . $firstName);
         <a class="btn btn-ghost btn-sm" style="justify-self:start" href="<?= url('loan.php?id=' . $loan['id']) ?>">View application</a>
       <?php endif; ?>
     </section>
-    <?php elseif ($verified): ?>
+    <?php elseif ($verified && !in_app()): ?>
       <?= credit_card_html($credit) ?>
     <?php endif; ?>
 
@@ -199,7 +206,7 @@ app_header('Dashboard', 'dashboard', 'app', 'Welcome back, ' . $firstName);
     <section class="card">
       <div class="card-head"><h2><?= icon('chart', 18) ?> Account statistics</h2></div>
       <div class="stat-list">
-        <div class="stat-row"><span class="sq sq-blue"><?= icon('loan', 20) ?></span><div class="t"><small>Loan limit</small><b class="amt"><?= $verified ? money($credit['limit']) : '—' ?></b><span><?= $verified ? e($credit['name']) . ' level · ' . $credit['on_time'] . ' on-time repayment' . ($credit['on_time'] === 1 ? '' : 's') : 'Complete verification to unlock' ?></span></div><i class="pip" style="background:var(--c-blue)"></i></div>
+        <?php if (loans_on()): ?><div class="stat-row"><span class="sq sq-blue"><?= icon('loan', 20) ?></span><div class="t"><small>Loan limit</small><b class="amt"><?= $verified ? money($credit['limit']) : '—' ?></b><span><?= $verified ? e($credit['name']) . ' level · ' . $credit['on_time'] . ' on-time repayment' . ($credit['on_time'] === 1 ? '' : 's') : 'Complete verification to unlock' ?></span></div><i class="pip" style="background:var(--c-blue)"></i></div><?php endif; ?>
         <div class="stat-row"><span class="sq sq-gold"><?= icon('clock', 20) ?></span><div class="t"><small>Pending transactions</small><b class="amt"><?= money($pending['total']) ?></b><span><?= (int)$pending['n'] ? (int)$pending['n'] . ' awaiting processing' : 'Nothing waiting' ?></span></div><i class="pip" style="background:var(--c-gold)"></i></div>
         <div class="stat-row"><span class="sq sq-green"><?= icon('chart', 20) ?></span><div class="t"><small>Total volume</small><b class="amt"><?= money($volume) ?></b><span>All-time transactions</span></div><i class="pip" style="background:var(--c-green)"></i></div>
       </div>
@@ -209,7 +216,7 @@ app_header('Dashboard', 'dashboard', 'app', 'Welcome back, ' . $firstName);
     <?php if (setting('referral_bonus') > 0):
         $inviteUrl = absolute_url('register.php?ref=' . referral_code($uid));
         $refStats = q_one('SELECT COUNT(*) invited, COALESCE(SUM(amount),0) earned FROM referrals WHERE referrer_id = ?', [$uid]);
-        $shareText = 'I save daily and borrow smart with ' . APP_NAME . '. Join with my link: ' . $inviteUrl;
+        $shareText = (in_app() ? 'I save daily and run my ajo with ' : 'I save daily and borrow smart with ') . APP_NAME . '. Join with my link: ' . $inviteUrl;
     ?>
     <section class="card stack">
       <div class="row" style="gap:.8rem;flex-wrap:nowrap"><span class="sq sq-gold"><?= icon('gift', 22) ?></span><div><h2 style="margin:0">Invite friends, earn <?= money0(setting('referral_bonus')) ?></h2><span class="muted small"><?= (int)$refStats['invited'] ?> invited · <?= money0($refStats['earned']) ?> earned</span></div></div>
@@ -222,7 +229,7 @@ app_header('Dashboard', 'dashboard', 'app', 'Welcome back, ' . $firstName);
     <section class="card help-card">
       <span class="sq sq-teal"><?= icon('headset', 26) ?></span>
       <h2>Need help?</h2>
-      <p class="muted small" style="margin:0">Our team is here for savings, loans and visits.</p>
+      <p class="muted small" style="margin:0"><?= loans_on() ? 'Our team is here for savings, loans and visits.' : 'Our team is here for savings and ajo groups.' ?></p>
       <div class="pills">
         <div class="pill"><?= icon('clock', 18) ?><div><b>Quick replies</b><span>Mon–Sat</span></div></div>
         <div class="pill"><?= icon('shield', 18) ?><div><b>Never share</b><span>your PIN</span></div></div>

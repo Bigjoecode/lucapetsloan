@@ -2,6 +2,7 @@
 require __DIR__ . '/includes/bootstrap.php';
 $u = require_login();
 $uid = (int)$u['id'];
+require_loans();
 accrue_user_interest($uid);
 $id = (int)($_GET['id'] ?? $_POST['loan_id'] ?? 0);
 $loan = q_one('SELECT l.*, p.name product FROM loans l JOIN loan_products p ON p.id = l.product_id WHERE l.id = ? AND l.user_id = ?', [$id, $uid]);

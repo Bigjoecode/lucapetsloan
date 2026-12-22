@@ -5,7 +5,10 @@ https://lucapetsloan.com. Website changes reach the apps instantly, with no stor
 A new store release is only needed when something in this `mobile/` folder changes.
 
 Inside the app, the website:
+- puts ajo groups and savings first;
 - hides crypto savings and swaps (they stay on the website only);
+- has no loans, which stay on the website (Google needs the FCCPC letter, Apple caps loans at
+  36% APR; see `ANDROID_LOANS` and `loans_on()` in `includes/functions.php`);
 - opens on the sign-in page, never the marketing homepage;
 - offers **Face ID / Touch ID / fingerprint unlock** (Profile → Unlock with…), asked at
   launch and after a minute in the background;
@@ -14,7 +17,7 @@ Inside the app, the website:
 
 | | |
 |---|---|
-| App name | LucaPet Loan |
+| Store name | LucaPet Ajo & Savings (LucaPet on the home screen) |
 | Bundle ID / package name | `com.lucapetsloan.app` |
 | Privacy policy | https://lucapetsloan.com/privacy |
 | Terms | https://lucapetsloan.com/terms |
@@ -29,11 +32,11 @@ Inside the app, the website:
    Entity type**, and in Play Console **Settings → Developer account → Account details**.
    If either is personal, change it to the registered company first. This needs a D-U-N-S
    number, which is free from Apple's D-U-N-S lookup.
-2. **Google Play, Nigeria personal loans:** Play Console → **App content → Financial
+2. **Google Play, only if loans are switched on in the Android app:** Play Console → **App content → Financial
    features** → declare *Personal loans*. Upload proof of your **FCCPC** (Federal
    Competition and Consumer Protection Commission) digital lending approval and your
    CBN/state lending licence. Without these, Google removes Nigerian loan apps.
-3. **Loan terms must be shown in the app listing** (Google): minimum and maximum repayment
+3. **Loan terms must then also be shown in the app listing** (Google): minimum and maximum repayment
    period, maximum APR, and a representative example with all fees. Use the figures from
    Admin → Settings / loan products.
 4. Have a lawyer review the privacy policy and terms pages before launch.
@@ -47,7 +50,7 @@ Inside the app, the website:
    Codemagic → Team settings → Integrations → **Developer Portal** → add the key, and name
    it exactly `LucaPet ASC`. Codemagic then creates the signing certificate and profile
    for `com.lucapetsloan.app` automatically.
-3. In App Store Connect → Apps → **+ New App**: platform iOS, name *LucaPet Loan*,
+3. In App Store Connect → Apps → **+ New App**: platform iOS, name *LucaPet Ajo & Savings*,
    bundle ID `com.lucapetsloan.app` (register it first under Certificates, IDs & Profiles
    → Identifiers if it isn't listed), SKU `lucapetloan`.
 4. **Android upload key:** create it once on your computer:
@@ -57,7 +60,7 @@ Inside the app, the website:
    Choose a strong password and keep the `.jks` file and password safe and backed up,
    *outside* the repository. In Codemagic → Team settings → Code signing identities →
    **Android keystores** → upload it with reference name `lucapet_upload`.
-5. **Google Play:** create the app in Play Console (name *LucaPet Loan*, App, Free).
+5. **Google Play:** create the app in Play Console (name *LucaPet Ajo & Savings*, App, Free).
    Enroll in **Play App Signing** when asked.
    For automatic uploads: in Google Cloud create a service account with a JSON key,
    invite it in Play Console → Users and permissions with *Release* rights, then in

@@ -37,7 +37,7 @@ if (is_post()) {
         }
         q('INSERT INTO savings_plans (user_id, name, daily_amount) VALUES (?, "Daily Savings", 500)', [$id]);
         np_open_wallet_quietly($id);   // crypto wallet ID, when crypto savings are on
-        notify($id, 'Welcome to ' . APP_NAME . '!', "Hi " . explode(' ', $name)[0] . ", your account is ready and we've opened a Daily Savings plan for you.\n\nNext steps: create your 4-digit PIN, make your first deposit, and complete your verification to unlock loans.", 'dashboard.php', true);
+        notify($id, 'Welcome to ' . APP_NAME . '!', "Hi " . explode(' ', $name)[0] . ", your account is ready and we've opened a Daily Savings plan for you.\n\nNext steps: create your 4-digit PIN, " . (loans_on() ? 'make your first deposit, and complete your verification to unlock loans.' : 'make your first deposit, and start or join an ajo group.'), 'dashboard.php', true);
         login_user(['id' => $id]);
         flash('success', 'Account created and a Daily Savings plan opened. Now create your PIN.');
         redirect('pin_setup.php');
@@ -49,7 +49,7 @@ public_header('Create account');
 <main class="auth-wrap">
   <div class="auth-card">
     <h1>Create your account</h1>
-    <p class="muted">Start saving today. Loans unlock after your verification and home visit.</p>
+    <p class="muted"><?= in_app() ? 'Start saving today, on your own or in an ajo group.' : 'Start saving today. Loans unlock after your verification and home visit.' ?></p>
     <?php foreach ($errors as $er): ?><div class="alert alert-error"><?= e($er) ?></div><?php endforeach; ?>
     <form method="post" class="form">
       <?= csrf_field() ?>

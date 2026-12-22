@@ -7,6 +7,7 @@
 require __DIR__ . '/includes/bootstrap.php';
 require_once __DIR__ . '/includes/print_layout.php';
 $u = require_login();
+require_loans();
 
 $id = (int)($_GET['id'] ?? 0);
 if ($id) {
@@ -16,7 +17,9 @@ if ($id) {
         exit('Agreement not found.');
     }
 } else {
-    $tenure = in_array((int)($_GET['tenure'] ?? 0), loan_tenures(), true) ? (int)$_GET['tenure'] : min(loan_tenures());
+    $tenures = offered_tenures();
+    if (!$tenures) redirect('loans.php');
+    $tenure = in_array((int)($_GET['tenure'] ?? 0), $tenures, true) ? (int)$_GET['tenure'] : min($tenures);
     $loan = [
         'id' => null, 'amount' => max(0, (float)($_GET['amount'] ?? 0)) ?: 20000, 'interest_rate' => setting('loan_monthly_rate'),
         'late_fee_rate' => setting('loan_late_fee_rate'), 'tenure_months' => $tenure, 'product' => 'Loan',

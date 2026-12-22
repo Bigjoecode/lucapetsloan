@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-        <string>LucaPet Loan</string>
+        <string>LucaPet</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -23,13 +23,7 @@
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>NSFaceIDUsageDescription</key>
-	<string>Use Face ID to unlock LucaPet Loan quickly and keep your account private.</string>
-	<key>NSCameraUsageDescription</key>
-	<string>Take photos of your ID, a selfie and your documents for loan verification.</string>
-	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Choose photos of your ID and documents for loan verification.</string>
-	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Share your location so our officer can find your home for the verification visit.</string>
+	<string>Use Face ID to unlock LucaPet quickly and keep your account private.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>LSRequiresIPhoneOS</key>

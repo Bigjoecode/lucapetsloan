@@ -205,6 +205,42 @@ function in_app(): bool
     return str_contains((string)($_SERVER['HTTP_USER_AGENT'] ?? ''), 'LucaPetApp');
 }
 
+/** True inside the iPhone app. */
+function in_ios_app(): bool
+{
+    return in_app() && (bool)preg_match('/iPhone|iPad|iPod/', (string)($_SERVER['HTTP_USER_AGENT'] ?? ''));
+}
+
+/**
+ * Loans in the Android app. Google Play needs the FCCPC approval letter first, plus the personal
+ * loans declaration and the loan terms in the store listing, so change this only with all three.
+ */
+const ANDROID_LOANS = false;
+
+/**
+ * Loans are on the website only for now. The iPhone app can't have them at the current price:
+ * Apple (guideline 3.2.2) refuses loans above 36% APR.
+ */
+function loans_on(): bool
+{
+    return !in_app() || (ANDROID_LOANS && !in_ios_app());
+}
+
+/** Top of every loan page: an app without loans goes back to the dashboard. */
+function require_loans(): void
+{
+    if (!loans_on()) {
+        flash('info', 'Loans are not part of the app. If you have one, manage it on our website.');
+        redirect('dashboard.php');
+    }
+}
+
+/** The name shown inside the store apps; the website keeps APP_NAME. */
+function brand_name(): string
+{
+    return in_app() ? 'LucaPet' : APP_NAME;
+}
+
 /** Days between a deletion request and the personal data being erased. */
 const ACCOUNT_DELETE_DAYS = 30;
 
@@ -458,6 +494,16 @@ function loan_tenures(): array
     $t = array_values(array_unique(array_filter(array_map('intval', explode(',', setting('loan_tenures'))))));
     sort($t);
     return $t ?: [1];
+}
+
+/**
+ * Terms a customer can choose here. Google Play and Apple refuse apps with loans due in full
+ * within 60 days, so the app only offers longer ones. Can be empty in the app.
+ */
+function offered_tenures(): array
+{
+    $t = loan_tenures();
+    return in_app() ? array_values(array_filter($t, fn($m) => $m * DAYS_PER_MONTH > 60)) : $t;
 }
 
 function login_user(array $user): void

@@ -1,6 +1,6 @@
 {
   "appId": "com.lucapetsloan.app",
-  "appName": "LucaPet Loan",
+  "appName": "LucaPet",
   "webDir": "www",
   "server": {
     "url": "https://lucapetsloan.com/login?source=app",

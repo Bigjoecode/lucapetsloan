@@ -58,7 +58,7 @@ function logo_svg(int $size = 36): string
 
 function brand_mark(): string
 {
-    return '<span class="brand-mark">' . logo_svg(36) . '</span><span class="brand-name">' . e(APP_NAME) . '</span>';
+    return '<span class="brand-mark">' . logo_svg(36) . '</span><span class="brand-name">' . e(brand_name()) . '</span>';
 }
 
 /** One transaction as a list item. */
@@ -138,7 +138,7 @@ function html_head(string $title, array $extraCss = [], ?string $theme = null): 
 <link rel="apple-touch-icon" href="<?= url('assets/icons/apple-touch-icon.png') ?>?v=2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title><?= e($title) ?> · <?= e(APP_NAME) ?></title>
+<title><?= e($title) ?> · <?= e(brand_name()) ?></title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -180,11 +180,11 @@ function public_footer(): void
     <div><?= brand_mark() ?></div>
     <p class="muted">Need help? <?= e(SUPPORT_PHONE) ?> · <?= e(SUPPORT_EMAIL) ?></p>
     <p class="muted small"><a href="<?= url('privacy.php') ?>">Privacy policy</a> · <a href="<?= url('terms.php') ?>">Terms</a> · <a href="<?= url('delete_account.php') ?>">Delete account</a></p>
-    <p class="muted small">&copy; <?= date('Y') ?> <?= e(APP_NAME) ?>. All loans are subject to verification and approval.</p>
+    <p class="muted small">&copy; <?= date('Y') ?> <?= e(APP_NAME) ?>.<?php if (loans_on()): ?> All loans are subject to verification and approval.<?php endif; ?></p>
   </div>
 </footer>
 <script src="<?= url('assets/js/app.js') ?>?v=12"></script>
-<?php if (in_app()): ?><script src="<?= url('assets/js/native.js') ?>?v=1"></script><?php endif; ?>
+<?php if (in_app()): ?><script src="<?= url('assets/js/native.js') ?>?v=2"></script><?php endif; ?>
 </body>
 </html>
 <?php
@@ -227,7 +227,7 @@ function app_header(string $title, string $active = '', string $area = 'app', st
                 'swap'    => swap_on() ? ['swap.php', 'Swap ₦⇄USDT', 'arrow'] : null,
                 'ajo'     => ['ajo.php', 'Group savings', 'users'],
             ]),
-            'Borrow' => [
+            'Borrow' => !loans_on() ? [] : [
                 'loans'        => ['loans.php', 'Loans', 'loan'],
                 'verification' => ['verification.php', 'Verification', 'shield'],
             ],
@@ -240,6 +240,11 @@ function app_header(string $title, string $active = '', string $area = 'app', st
         $nav['transactions'][1] = 'Activity';   // shorter label for the phone bar
         $nav['dashboard'][1] = 'Home';
         $mobile = ['dashboard', 'savings', 'loans', 'verification', 'transactions'];
+        if (in_app()) {   // the app is ajo and savings first
+            $nav['ajo'][1] = 'Ajo';
+            $nav['profile'][1] = 'Profile';
+            $mobile = ['dashboard', 'ajo', 'savings', loans_on() ? 'loans' : 'profile', 'transactions'];
+        }
     }
     $unread = unread_count((int)$u['id']);
     $home = url($area === 'admin' ? 'admin/index.php' : 'dashboard.php');
@@ -301,7 +306,7 @@ function app_footer(): void
   <?php endforeach; ?>
 </nav>
 <script src="<?= url('assets/js/app.js') ?>?v=12"></script>
-<?php if (in_app()): ?><script src="<?= url('assets/js/native.js') ?>?v=1"></script><?php endif; ?>
+<?php if (in_app()): ?><script src="<?= url('assets/js/native.js') ?>?v=2"></script><?php endif; ?>
 </body>
 </html>
 <?php
