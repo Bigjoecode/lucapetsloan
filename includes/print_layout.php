@@ -7,14 +7,14 @@ function print_head(string $title): void
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title><?= e($title) ?> · <?= e(APP_NAME) ?></title>
 <style>
   :root { --ink: #14231d; --muted: #5d6b65; --line: #dfe6e2; --brand: #0b4f3c; }
   * { box-sizing: border-box; }
   body { margin: 0; background: #eef2f0; color: var(--ink); font: 14px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
   .sheet { max-width: 820px; margin: 1.5rem auto; background: #fff; padding: 2.2rem 2.4rem; border-radius: 10px; box-shadow: 0 2px 12px rgba(0,0,0,.06); }
-  .bar { max-width: 820px; margin: 1rem auto 0; display: flex; gap: .6rem; justify-content: flex-end; padding: 0 1rem; }
+  .bar { max-width: 820px; margin: calc(1rem + env(safe-area-inset-top, 0px)) auto 0; display: flex; gap: .6rem; justify-content: flex-end; padding: 0 1rem; }
   .bar a, .bar button { font: inherit; padding: .55rem 1rem; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; text-decoration: none; }
   .bar button { background: var(--brand); color: #fff; border-color: var(--brand); }
   header.doc { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid var(--brand); padding-bottom: 1rem; margin-bottom: 1.2rem; gap: 1rem; }

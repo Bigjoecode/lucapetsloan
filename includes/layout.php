@@ -143,8 +143,8 @@ function html_head(string $title, array $extraCss = [], ?string $theme = null, s
 <?php endif; ?><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="<?= url('assets/css/style.css') ?>?v=14">
-<?php foreach ($extraCss as $css): ?><link rel="stylesheet" href="<?= url('assets/css/' . $css) ?>?v=2">
+<link rel="stylesheet" href="<?= url('assets/css/style.css') ?>?v=15">
+<?php foreach ($extraCss as $css): ?><link rel="stylesheet" href="<?= url('assets/css/' . $css) ?>?v=3">
 <?php endforeach; ?>
 </head>
 <?php

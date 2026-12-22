@@ -651,3 +651,10 @@ input[type=checkbox].is-invalid { outline: 2px solid var(--bad); outline-offset:
 @media (max-width: 760px) { body:has(input:focus, textarea:focus) .install-float { display: none; } }   /* out of the way while typing */
 @media print { .install-float { display: none; } }
 @media (max-width: 760px) { .top-actions [data-install] { display: none; } }   /* no room in the phone's top bar: the floating button is used */
+
+/* Opened from the home screen, the page runs under the phone's clock and battery: keep the top bars below them */
+:root { --safe-top: env(safe-area-inset-top, 0px); }
+.lp-nav, .pub-nav { padding-top: var(--safe-top); }
+.topbar { padding-top: calc(1.1rem + var(--safe-top)); }
+.sidebar { padding-top: calc(1.2rem + var(--safe-top)); }
+@media (max-width: 900px) { .topbar { padding-top: calc(.75rem + var(--safe-top)); } }
